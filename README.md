@@ -25,7 +25,7 @@ Methodologically, I am interested in combining applied econometrics, computation
 
 ## Beyond Research
 
-I have been actively involved in student leadership, extracurricular activities, and student-led academic initiatives. I co-founded the CUHK-Shenzhen Law Society and served as its president during the 2025–2026 academic year.
+I have been actively involved in student leadership, voluntary activities, and student-led academic initiatives. I co-founded the CUHK-Shenzhen Law Society and served as its president during the 2025–2026 academic year.
 
 [More about my leadership and engagement →](/leadership/)
 
