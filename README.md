@@ -1,8 +1,9 @@
 # About Me
 
-Welcome! I am **Yuanchen Qiang**, a master's student in Global Studies at The Chinese University of Hong Kong, Shenzhen (CUHK-Shenzhen), specializing in Comparative Politics.
+Welcome! I am **Yuanchen Qiang**, a master's student in Global Studies and research assistant at The Chinese University of Hong Kong, Shenzhen (CUHK-Shenzhen), specializing in Comparative Politics.
 
 I received my BBA in Economics from CUHK-Shenzhen in 2026, with a concentration in Applied Economics. In Spring 2025, I was a visiting student at the University of California, Berkeley.
+
 
 ## Research Interests
 
