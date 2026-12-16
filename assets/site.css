@@ -1,3 +1,6 @@
+@font-face{font-family:Inter;src:url("fonts/Inter-Regular.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url("fonts/Inter-Bold.woff2") format("woff2");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:Lora;src:url("fonts/Lora-Italic.ttf") format("truetype");font-style:italic;font-weight:400 700;font-display:swap}
 *{box-sizing:border-box}
 html{--paper:#fff;--ink:#162f34;--body:#23383c;--accent:#12675d;--mute:#50616a;--pale:#ecf5f2;--rule:#d9e1df;--strong:#91aca6;--serif:Lora,Georgia,"Times New Roman",serif;--sans:Inter,Arial,sans-serif;scroll-padding-top:24px}
 body{margin:0;background:var(--paper);color:var(--body);font:1rem/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
