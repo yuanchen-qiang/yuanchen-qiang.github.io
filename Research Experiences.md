@@ -68,25 +68,38 @@ materials:
 {% if path != "" %}
 {% assign url = path | relative_url %}
 {% assign label = item.label | escape %}
-{% if item.group == "paper" %}
-{% capture row %}<li><a href="{{ url }}">{{ label }}</a> · Paper (PDF)</li>{% endcapture %}
-{% assign papers = papers | append: row %}
-{% elsif item.group == "analysis" %}
 {% if item.file == "case-filtering.ipynb" %}
 {% assign notebook = "https://github.com/yuanchen-qiang/yuanchen-qiang.github.io/blob/main" | append: path %}
-{% capture row %}<li><a href="{{ notebook }}">{{ label }}</a> · <a href="{{ url }}" download>Download notebook</a></li>{% endcapture %}
-{% elsif item.file == "excel-analysis.xlsx" %}
-{% capture row %}<li><a href="{{ url }}" download>{{ label }}</a> · Workbook (XLSX)</li>{% endcapture %}
-{% else %}
-{% capture row %}<li><a href="{{ url }}">{{ label }}</a> · Report (PDF)</li>{% endcapture %}
 {% endif %}
+{% capture row %}
+<li class="research-material">
+<h3>{{ label }}</h3>
+{% if item.credit %}<p class="material-credit">{{ item.credit | escape }}</p>{% endif %}
+{% if item.summary %}<p class="material-summary">{{ item.summary | escape }}</p>{% endif %}
+<p class="material-links">{% if item.group == "paper" %}<a href="{{ url }}">Paper (PDF)</a>{% elsif item.group == "discussion" %}<a href="{{ url }}">Slides (PDF)</a>{% if item.source %} · <a href="{{ item.source | escape }}">Original paper</a>{% endif %}{% elsif item.file == "case-filtering.ipynb" %}<a href="{{ notebook }}">View notebook</a> · <a href="{{ url }}" download>Download notebook</a>{% elsif item.file == "excel-analysis.xlsx" %}<a href="{{ url }}" download>Workbook (XLSX)</a>{% else %}<a href="{{ url }}">Report (PDF)</a>{% endif %}</p>
+</li>
+{% endcapture %}
+{% if item.group == "paper" %}
+{% assign papers = papers | append: row %}
+{% elsif item.group == "analysis" %}
 {% assign analyses = analyses | append: row %}
 {% elsif item.group == "discussion" %}
-{% capture row %}<li><a href="{{ url }}">{{ label }}</a> · Slides (PDF){% if item.source %} · <a href="{{ item.source | escape }}">Original paper</a>{% endif %}</li>{% endcapture %}
 {% assign discussions = discussions | append: row %}
 {% endif %}
 {% endif %}
 {% endfor %}
+
+<style>
+section h1, section h2, section h3, .research-material h3 { font-style: italic; }
+nav[aria-label="Research sections"] { margin: 0 0 1.6rem; line-height: 1.75; }
+ul.research-materials { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+.research-material + .research-material { margin-top: 1.35rem; }
+.research-material h3 { margin: 0 0 .25rem; line-height: 1.4; color: #303538; }
+.research-material p { margin: 0; }
+.research-material .material-credit { color: #686868; font-size: .83rem; margin-bottom: .4rem; }
+.research-material .material-summary { color: #444; margin-bottom: .45rem; }
+.research-material .material-links { font-size: .87rem; }
+</style>
 
 # Research
 
@@ -99,7 +112,7 @@ materials:
 ### Judicial Disclosure in China
 
 **Prof. Jongyoon Baik** · Research Assistant<br>
-*Global Studies, The Chinese University of Hong Kong, Shenzhen*<br>
+*Department of Global Studies, The Chinese University of Hong Kong, Shenzhen*<br>
 June – December 2025 and November 2026 – present
 
 I study why some judgments disappear from China Judgments Online after publication. I compare the texts of removed judgments with government documents and court publications to examine whether official narratives help explain patterns of removal.
@@ -168,7 +181,7 @@ I am conducting a laboratory experiment to test whether national identification 
 
 <h2 id="selected-course-papers">Selected Course Papers</h2>
 
-<ul>{{ papers }}</ul>
+<ul class="research-materials">{{ papers }}</ul>
 {% endif %}
 {% if analyses != "" %}
 
@@ -176,7 +189,7 @@ I am conducting a laboratory experiment to test whether national identification 
 
 <h2 id="replication-data">Replication &amp; Data Analysis</h2>
 
-<ul>{{ analyses }}</ul>
+<ul class="research-materials">{{ analyses }}</ul>
 {% endif %}
 {% if discussions != "" %}
 
@@ -186,7 +199,7 @@ I am conducting a laboratory experiment to test whether national identification 
 
 These slides are from group presentations in which my classmates and I discussed research by other scholars.
 
-<ul>{{ discussions }}</ul>
+<ul class="research-materials">{{ discussions }}</ul>
 {% endif %}
 
 ---
