@@ -2,68 +2,99 @@
 layout: default
 title: Research
 permalink: /research/
+materials:
+  - file: bsa-2026.pdf
+    group: paper
+    label: British Sociological Association Annual Conference, 2026
+  - file: ialis-2025.pdf
+    group: paper
+    label: IALIS Conference, 2025
+  - file: vietnam.pdf
+    group: paper
+    label: Vietnam, 2026
+  - file: chen-2023-replication.pdf
+    group: analysis
+    label: Independent replication of Chen et al. (2023)
+  - file: case-filtering.ipynb
+    group: analysis
+    label: Screening Chinese court records in Python
+  - file: excel-analysis.xlsx
+    group: analysis
+    label: Data analysis in Excel
+  - file: discussion-01.pdf
+    group: discussion
+    label: GSA Reading Group · Session 1
+  - file: discussion-02.pdf
+    group: discussion
+    label: GSA Reading Group · Session 2
+  - file: discussion-03.pdf
+    group: discussion
+    label: CUHK-Shenzhen Law Society · Presentation 1
+  - file: discussion-04.pdf
+    group: discussion
+    label: CUHK-Shenzhen Law Society · Presentation 2
+  - file: discussion-05.pdf
+    group: discussion
+    label: CUHK-Shenzhen Law Society · Presentation 3
+  - file: discussion-06.pdf
+    group: discussion
+    label: James D. Fearon (1995), Rationalist Explanations for War
+    source: https://doi.org/10.1017/S0020818300033324
+  - file: discussion-07.pdf
+    group: discussion
+    label: The Belt and Road Initiative
+  - file: discussion-08.pdf
+    group: discussion
+    label: Deterrence and Punishment
+  - file: discussion-09.pdf
+    group: discussion
+    label: Getting Ahead in the CCP
 ---
+
+{% assign paths = site.static_files | map: "path" %}
+{% assign papers = "" %}
+{% assign analyses = "" %}
+{% assign discussions = "" %}
+{% assign notebook = "" %}
+{% for item in page.materials %}
+{% assign preferred = "/files/" | append: item.file %}
+{% assign fallback = "/" | append: item.file %}
+{% assign path = "" %}
+{% if paths contains preferred %}
+{% assign path = preferred %}
+{% elsif paths contains fallback %}
+{% assign path = fallback %}
+{% endif %}
+{% if path != "" %}
+{% assign url = path | relative_url %}
+{% assign label = item.label | escape %}
+{% if item.group == "paper" %}
+{% capture row %}<li><a href="{{ url }}">{{ label }}</a> · Paper (PDF)</li>{% endcapture %}
+{% assign papers = papers | append: row %}
+{% elsif item.group == "analysis" %}
+{% if item.file == "case-filtering.ipynb" %}
+{% assign notebook = "https://github.com/yuanchen-qiang/yuanchen-qiang.github.io/blob/main" | append: path %}
+{% capture row %}<li><a href="{{ notebook }}">{{ label }}</a> · <a href="{{ url }}" download>Download notebook</a></li>{% endcapture %}
+{% elsif item.file == "excel-analysis.xlsx" %}
+{% capture row %}<li><a href="{{ url }}" download>{{ label }}</a> · Workbook (XLSX)</li>{% endcapture %}
+{% else %}
+{% capture row %}<li><a href="{{ url }}">{{ label }}</a> · Report (PDF)</li>{% endcapture %}
+{% endif %}
+{% assign analyses = analyses | append: row %}
+{% elsif item.group == "discussion" %}
+{% capture row %}<li><a href="{{ url }}">{{ label }}</a> · Slides (PDF){% if item.source %} · <a href="{{ item.source | escape }}">Original paper</a>{% endif %}</li>{% endcapture %}
+{% assign discussions = discussions | append: row %}
+{% endif %}
+{% endif %}
+{% endfor %}
 
 # Research
 
-## Work in Progress
----
-layout: default
-title: Research
-permalink: /research/
+<nav aria-label="Research sections">
+<a href="#research-assistantships">Research Assistantships</a> · <a href="#work-in-progress">Work in Progress</a>{% if papers != "" %} · <a href="#selected-course-papers">Selected Course Papers</a>{% endif %}{% if analyses != "" %} · <a href="#replication-data">Replication &amp; Data Analysis</a>{% endif %}{% if discussions != "" %} · <a href="#paper-discussions">Paper Discussions</a>{% endif %}
+</nav>
 
-# Add each paper’s exact title between the quotes when the final PDF is ready.
-papers:
-  - file: /files/bsa-2026.pdf
-    title: ""
-    context: "British Sociological Association Annual Conference, 2026"
-  - file: /files/ialis-2025.pdf
-    title: ""
-    context: "IALIS Conference, 2025"
-  - file: /files/vietnam.pdf
-    title: ""
-    context: "Course paper on Vietnam, 2026"
-
-# Copy this entry for each additional group presentation.
-# Credit the original paper in citation. List only your teammates in co_presenters.
-discussions:
-  - file: /files/discussion-01.pdf
-    citation: ""
-    paper_url: ""
-    co_presenters: ""
-    my_role: ""
----
-
-{% assign uploads = site.static_files | map: "path" %}
-{% capture paper_list %}
-{% for paper in page.papers %}
-{% if uploads contains paper.file %}
-
-{% if paper.title != "" %}**{{ paper.title | escape }}**<br>{% endif %}{{ paper.context | escape }} · [Paper (PDF)]({{ paper.file | relative_url }})
-
-{% endif %}
-{% endfor %}
-{% endcapture %}
-{% assign paper_list = paper_list | strip %}
-{% capture discussion_list %}
-{% for talk in page.discussions %}
-{% if uploads contains talk.file and talk.citation != "" and talk.co_presenters != "" and talk.my_role != "" %}
-
-**{{ talk.citation | escape }}**<br>
-Presented with {{ talk.co_presenters | escape }}. {{ talk.my_role | escape }}<br>
-{% if talk.paper_url != "" %}[Original paper]({{ talk.paper_url }}) · {% endif %}[Group slides (PDF)]({{ talk.file | relative_url }})
-
-{% endif %}
-{% endfor %}
-{% endcapture %}
-{% assign discussion_list = discussion_list | strip %}
-
-# Research
-
-[Research Assistantships](#research-assistantships) · [Work in Progress](#work-in-progress){% if paper_list != "" %} · [Selected Course Papers](#selected-course-papers){% endif %} · [Replication & Data Analysis](#replication-data){% if discussion_list != "" %} · [Paper Discussions](#paper-discussions){% endif %}
-
-## Research Assistantships
-{: #research-assistantships}
+<h2 id="research-assistantships">Research Assistantships</h2>
 
 ### Judicial Disclosure in China
 
@@ -85,8 +116,8 @@ I worked on a project examining which courts hear administrative and environment
 - Using court documents and legal reporting, I contributed over 1,000 observations across 11 provincial-level regions to a county-level dataset identifying which courts heard environmental cases at first instance.
 - I reviewed research on jurisdictional reforms, audited the data in Stata, and wrote code for staggered and stacked difference-in-differences analyses.
 
-{% if uploads contains "/files/case-filtering.ipynb" %}
-[View the Python notebook](https://github.com/yuanchen-qiang/yuanchen-qiang.github.io/blob/main/files/case-filtering.ipynb)
+{% if notebook != "" %}
+[View the Python notebook]({{ notebook }})
 {% endif %}
 
 ### Artificial Intelligence and Judicial Decision-Making
@@ -123,8 +154,7 @@ I traced the history of China Judgments Online through statutes, regulations, go
 
 ---
 
-## Work in Progress
-{: #work-in-progress}
+<h2 id="work-in-progress">Work in Progress</h2>
 
 ### Does Where We Stand Depend on Where We Sit? A Lab Experiment on National Identification and Political Attitudes of Taiwan Voters
 
@@ -132,75 +162,33 @@ I am conducting a laboratory experiment to test whether national identification 
 
 [Research proposal available upon request](mailto:yuanchenqiang@link.cuhk.edu.cn?subject=Taiwan%20experiment%20proposal)
 
-{% if paper_list != "" %}
+{% if papers != "" %}
+
 ---
 
-## Selected Course Papers
-{: #selected-course-papers}
+<h2 id="selected-course-papers">Selected Course Papers</h2>
 
-{{ paper_list }}
-
+<ul>{{ papers }}</ul>
 {% endif %}
+{% if analyses != "" %}
+
 ---
 
-## Replication & Data Analysis
-{: #replication-data}
+<h2 id="replication-data">Replication &amp; Data Analysis</h2>
 
-**Chen et al. (2023)** · Independent replication
-
-{% if uploads contains "/files/chen-2023-replication.pdf" %}
-[Replication report and code (PDF)]({{ "/files/chen-2023-replication.pdf" | relative_url }})
+<ul>{{ analyses }}</ul>
 {% endif %}
+{% if discussions != "" %}
 
-{% if uploads contains "/files/case-filtering.ipynb" %}
-**Screening court records in Python** · Code sample
-
-This notebook illustrates the screening procedure I used to select cases for Prof. Zhang’s project on court jurisdiction in China.
-
-[View the notebook on GitHub](https://github.com/yuanchen-qiang/yuanchen-qiang.github.io/blob/main/files/case-filtering.ipynb) · [Download the notebook]({{ "/files/case-filtering.ipynb" | relative_url }})
-{% endif %}
-
-{% if uploads contains "/files/excel-analysis.xlsx" %}
-**Data analysis in Excel** · Course exercise
-
-[Download the workbook (XLSX)]({{ "/files/excel-analysis.xlsx" | relative_url }})
-{% endif %}
-
-{% if discussion_list != "" %}
 ---
 
-## Paper Discussions
-{: #paper-discussions}
+<h2 id="paper-discussions">Paper Discussions</h2>
 
-In these group presentations, my classmates and I discussed research by other scholars. Each entry credits the original authors and describes my contribution to the presentation.
+These slides are from group presentations in which my classmates and I discussed research by other scholars.
 
-{{ discussion_list }}
-
+<ul>{{ discussions }}</ul>
 {% endif %}
+
 ---
 
 [Back to Home]({{ "/" | relative_url }})
-
----
-
-## Selected Course Papers
-
----
-
-## Research Assistantships
-
-### Judicial Transparency and Information Disclosure in China
-
-### Judicial Jurisdiction and Environmental Litigation
-
-### Artificial Intelligence and Judicial Decision-Making
-
-### Social Organizations in China
-
-### Computational Social Science and Empirical Legal Studies
-
-### The Political Economy of Judicial Transparency in China
-
----
-
-[Back to Home](/)
