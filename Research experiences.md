@@ -1,85 +1,205 @@
 ---
 layout: default
-title: Research Experience
+title: Research
 permalink: /research/
 ---
 
-# Research Experience
+# Research
 
-My research experience spans Chinese law and politics, political economy, and computational social science. I have worked with a range of research methods, including qualitative textual analysis, large-scale data processing, and applied econometrics.
+## Work in Progress
+---
+layout: default
+title: Research
+permalink: /research/
 
+# Add each paper’s exact title between the quotes when the final PDF is ready.
+papers:
+  - file: /files/bsa-2026.pdf
+    title: ""
+    context: "British Sociological Association Annual Conference, 2026"
+  - file: /files/ialis-2025.pdf
+    title: ""
+    context: "IALIS Conference, 2025"
+  - file: /files/vietnam.pdf
+    title: ""
+    context: "Course paper on Vietnam, 2026"
+
+# Copy this entry for each additional group presentation.
+# Credit the original paper in citation. List only your teammates in co_presenters.
+discussions:
+  - file: /files/discussion-01.pdf
+    citation: ""
+    paper_url: ""
+    co_presenters: ""
+    my_role: ""
 ---
 
-## Judicial Transparency and Information Disclosure in China
+{% assign uploads = site.static_files | map: "path" %}
+{% capture paper_list %}
+{% for paper in page.papers %}
+{% if uploads contains paper.file %}
 
-**Research Assistant to Prof. Jongyoon Baik**  
-*Global Studies, The Chinese University of Hong Kong, Shenzhen*  
-June 2025 – December 2025 | November 2026 – Present
+{% if paper.title != "" %}**{{ paper.title | escape }}**<br>{% endif %}{{ paper.context | escape }} · [Paper (PDF)]({{ paper.file | relative_url }})
 
-I examine the politics of judicial information disclosure in China, with particular attention to the removal of court judgments from China Judgments Online.
+{% endif %}
+{% endfor %}
+{% endcapture %}
+{% assign paper_list = paper_list | strip %}
+{% capture discussion_list %}
+{% for talk in page.discussions %}
+{% if uploads contains talk.file and talk.citation != "" and talk.co_presenters != "" and talk.my_role != "" %}
 
-Through qualitative analysis of removed judgments, government documents, and court publications, I investigate how official narratives may help explain patterns of judicial information withdrawal.
+**{{ talk.citation | escape }}**<br>
+Presented with {{ talk.co_presenters | escape }}. {{ talk.my_role | escape }}<br>
+{% if talk.paper_url != "" %}[Original paper]({{ talk.paper_url }}) · {% endif %}[Group slides (PDF)]({{ talk.file | relative_url }})
 
----
+{% endif %}
+{% endfor %}
+{% endcapture %}
+{% assign discussion_list = discussion_list | strip %}
 
-## Judicial Jurisdiction and Environmental Litigation
+# Research
 
-**Research Assistant to Prof. Peng Zhang**  
-*Department of Economics, The Chinese University of Hong Kong, Shenzhen*  
-July 2026 – October 2026
+[Research Assistantships](#research-assistantships) · [Work in Progress](#work-in-progress){% if paper_list != "" %} · [Selected Course Papers](#selected-course-papers){% endif %} · [Replication & Data Analysis](#replication-data){% if discussion_list != "" %} · [Paper Discussions](#paper-discussions){% endif %}
 
-I contributed to research on cross-regional jurisdiction in administrative and environmental litigation in China.
+## Research Assistantships
+{: #research-assistantships}
 
-- Developed Python scripts to identify relevant cases from a dataset containing over five million observations.
-- Contributed more than 1,000 observations across 11 provincial-level regions to a county-level dataset mapping jurisdiction over first-instance environmental cases.
-- Conducted data auditing and developed Stata code for econometric analyses, including staggered and stacked difference-in-differences designs.
-- Reviewed academic literature, judicial documents, and government reports on jurisdictional reforms.
+### Judicial Disclosure in China
 
----
+**Prof. Jongyoon Baik** · Research Assistant<br>
+*Global Studies, The Chinese University of Hong Kong, Shenzhen*<br>
+June – December 2025 and November 2026 – present
 
-## Artificial Intelligence and Judicial Decision-Making
+I study why some judgments disappear from China Judgments Online after publication. I compare the texts of removed judgments with government documents and court publications to examine whether official narratives help explain patterns of removal.
 
-**Research Assistant to Prof. John Zhuang Liu**  
-*Faculty of Law, The University of Hong Kong*  
-May 2026 – July 2026
+### Court Jurisdiction and Environmental Litigation
 
-I assisted with the preparation of an English-language academic monograph on artificial intelligence and law, covering topics including judicial outcome prediction and large language model-assisted judgment drafting.
+**Prof. Peng Zhang** · Research Assistant<br>
+*Department of Economics, The Chinese University of Hong Kong, Shenzhen*<br>
+July – October 2026
 
-My responsibilities included reviewing the manuscript, verifying academic claims against existing literature, and identifying additional scholarly sources.
+I worked on a project examining which courts hear administrative and environmental cases that cross jurisdictional boundaries in China.
 
----
+- I wrote Python code to identify relevant cases among more than five million records.
+- Using court documents and legal reporting, I contributed over 1,000 observations across 11 provincial-level regions to a county-level dataset identifying which courts heard environmental cases at first instance.
+- I reviewed research on jurisdictional reforms, audited the data in Stata, and wrote code for staggered and stacked difference-in-differences analyses.
 
-## Social Organizations in China
+{% if uploads contains "/files/case-filtering.ipynb" %}
+[View the Python notebook](https://github.com/yuanchen-qiang/yuanchen-qiang.github.io/blob/main/files/case-filtering.ipynb)
+{% endif %}
 
-**Research Assistant to Prof. Darcy Yangbo Song**  
-*Department of Economics, The Chinese University of Hong Kong, Shenzhen*  
-February 2026 – April 2026
+### Artificial Intelligence and Judicial Decision-Making
 
-I contributed to the construction of a panel dataset on social organizations in China covering 2019–2023. My work involved variable extraction, data compilation, and quality control.
+**Prof. John Zhuang Liu** · Research Assistant<br>
+*Faculty of Law, The University of Hong Kong*<br>
+May – July 2026
 
----
+I reviewed a book manuscript on the use of AI to predict case outcomes and help judges draft decisions. I checked whether the cited studies supported the manuscript’s claims and identified additional sources.
 
-## Computational Social Science and Empirical Legal Studies
+### Social Organizations in China
 
-**Research Assistant to Prof. Ye Luo**  
-*HKU Business School, The University of Hong Kong*  
+**Prof. Darcy Yangbo Song** · Research Assistant<br>
+*Department of Economics, The Chinese University of Hong Kong, Shenzhen*<br>
+February – April 2026
+
+I extracted and checked variables on Chinese social organizations to help build a panel dataset covering 2019–2023.
+
+### Computational Social Science and Empirical Legal Studies
+
+**Prof. Ye Luo** · Research Assistant<br>
+*HKU Business School, The University of Hong Kong*<br>
 November 2025 – March 2026
 
-I examined the empirical methods employed in research published in *The Journal of Law and Economics* and replicated selected findings using Stata.
+I classified the empirical methods used in articles in *The Journal of Law and Economics* and reproduced selected results in Stata. The methods included ordinary and two-stage least squares, difference-in-differences, and regression discontinuity. I also drafted prompts for an AI research agent.
 
-The methods covered included ordinary least squares, two-stage least squares, difference-in-differences, and regression discontinuity designs. I also contributed to prompt development for an AI research agent.
+### The Political Economy of Judicial Transparency in China
+
+**Prof. Rachel Stern** · Undergraduate Research Assistant<br>
+*School of Law, University of California, Berkeley*<br>
+February – May 2025
+
+I traced the history of China Judgments Online through statutes, regulations, government documents, and news reports. I examined the political and economic factors behind the platform’s development and the consequences of making court decisions public.
 
 ---
 
-## The Political Economy of Judicial Transparency in China
+## Work in Progress
+{: #work-in-progress}
 
-**Undergraduate Research Assistant to Prof. Rachel Stern**  
-*School of Law, University of California, Berkeley*  
-February 2025 – May 2025
+### Does Where We Stand Depend on Where We Sit? A Lab Experiment on National Identification and Political Attitudes of Taiwan Voters
 
-I traced the institutional history of China Judgments Online, examining the political and economic factors underlying its development and its broader consequences.
+I am conducting a laboratory experiment to test whether national identification has a causal effect on political attitudes and voting behavior among voters in Taiwan.
 
-Drawing on Chinese laws, regulations, government documents, and media reports, I synthesized primary sources to reconstruct the evolution of China's judicial disclosure system.
+[Research proposal available upon request](mailto:yuanchenqiang@link.cuhk.edu.cn?subject=Taiwan%20experiment%20proposal)
+
+{% if paper_list != "" %}
+---
+
+## Selected Course Papers
+{: #selected-course-papers}
+
+{{ paper_list }}
+
+{% endif %}
+---
+
+## Replication & Data Analysis
+{: #replication-data}
+
+**Chen et al. (2023)** · Independent replication
+
+{% if uploads contains "/files/chen-2023-replication.pdf" %}
+[Replication report and code (PDF)]({{ "/files/chen-2023-replication.pdf" | relative_url }})
+{% endif %}
+
+{% if uploads contains "/files/case-filtering.ipynb" %}
+**Screening court records in Python** · Code sample
+
+This notebook illustrates the screening procedure I used to select cases for Prof. Zhang’s project on court jurisdiction in China.
+
+[View the notebook on GitHub](https://github.com/yuanchen-qiang/yuanchen-qiang.github.io/blob/main/files/case-filtering.ipynb) · [Download the notebook]({{ "/files/case-filtering.ipynb" | relative_url }})
+{% endif %}
+
+{% if uploads contains "/files/excel-analysis.xlsx" %}
+**Data analysis in Excel** · Course exercise
+
+[Download the workbook (XLSX)]({{ "/files/excel-analysis.xlsx" | relative_url }})
+{% endif %}
+
+{% if discussion_list != "" %}
+---
+
+## Paper Discussions
+{: #paper-discussions}
+
+In these group presentations, my classmates and I discussed research by other scholars. Each entry credits the original authors and describes my contribution to the presentation.
+
+{{ discussion_list }}
+
+{% endif %}
+---
+
+[Back to Home]({{ "/" | relative_url }})
+
+---
+
+## Selected Course Papers
+
+---
+
+## Research Assistantships
+
+### Judicial Transparency and Information Disclosure in China
+
+### Judicial Jurisdiction and Environmental Litigation
+
+### Artificial Intelligence and Judicial Decision-Making
+
+### Social Organizations in China
+
+### Computational Social Science and Empirical Legal Studies
+
+### The Political Economy of Judicial Transparency in China
 
 ---
 
