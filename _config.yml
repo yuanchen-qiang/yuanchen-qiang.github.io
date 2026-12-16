@@ -1,4 +1,12 @@
-theme: jekyll-theme-minimal
-title: Yuanchen Qiang's homepage
-description: Please check out my academic trajectory on this page. Feel free to reach out at yuanchenqiang@link.cuhk.edu.cn
+title: Yuanchen Qiang
+description: Comparative politics, Chinese law and politics, and political economy.
+url: https://yuanchen-qiang.github.io
+baseurl: ""
 logo: /Profile.jpg
+position: MA student in Global Studies
+institution: The Chinese University of Hong Kong, Shenzhen
+email: yuanchenqiang@link.cuhk.edu.cn
+linkedin: https://www.linkedin.com/in/yuanchen-qiang-a66849325/
+cv: /files/CV.pdf
+# Choose green, navy or wine for all three pages.
+appearance: green

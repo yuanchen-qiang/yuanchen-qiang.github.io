@@ -1,0 +1,35 @@
+{% assign paths = site.static_files | map: "path" %}
+<section id="{{ include.id }}">
+  <div class="sectionTitle"><h2>{{ include.heading | escape }}</h2></div>
+  {% for item in include.items %}
+    {% assign src = "/files/" | append: item.file %}
+    {% assign fmt = item.file | split: "." | last | upcase %}
+    {% assign cover = "/assets/covers/" | append: item.id | append: ".jpg" %}
+    {% assign illustrated = false %}
+    {% if paths contains cover and paths contains src %}{% assign illustrated = true %}{% endif %}
+    <article class="entry work{% if illustrated %} with-cover{% endif %}" id="{{ item.id }}">
+      <div>
+        <h3>{{ item.title | escape }}</h3>
+        <p class="credit">{{ item.credit | escape }}</p>
+        <p class="desc">{{ item.summary | escape }}</p>
+        <div class="links">
+          {% if paths contains src %}
+            {% if fmt == 'IPYNB' or fmt == 'DO' %}
+              <a class="doc" href="https://github.com/yuanchen-qiang/yuanchen-qiang.github.io/blob/main{{ src }}">View code</a>
+            {% endif %}
+            <a class="doc" href="{{ src | relative_url }}"{% unless fmt == 'PDF' %} download{% endunless %}>{% unless fmt == 'PDF' %}Download {% endunless %}{{ item.type | default: 'Slides' | escape }}</a>
+          {% endif %}
+          {% for ref in item.refs %}
+            <a class="ref" href="{{ ref.url | escape }}">{{ ref.name | escape }} <span aria-hidden="true">↗</span></a>
+          {% endfor %}
+          {% if paths contains src %}
+            <span class="format">{{ fmt }}{% if item.pages %} · {{ item.pages }} {% if include.id == "paper-discussions" or item.type == 'Conference slides' %}slides{% else %}pp.{% endif %}{% endif %}</span>
+          {% endif %}
+        </div>
+      </div>
+      {% if illustrated %}
+        <a class="cover" href="{{ src | relative_url }}" aria-label="Open {{ item.title | escape }} (PDF)"><img loading="lazy" alt="" src="{{ cover | relative_url }}"></a>
+      {% endif %}
+    </article>
+  {% endfor %}
+</section>

@@ -1,0 +1,46 @@
+---
+layout: default
+---
+<section id="research-assistantships">
+  <div class="sectionTitle">
+    <h2>Research Assistantships</h2>
+    <button id="expand" type="button" hidden>Expand all</button>
+  </div>
+  {% for job in page.assistantships %}
+    <article class="ra entry" id="{{ job.id }}">
+      <details{% if forloop.first %} open{% endif %}>
+        <summary>
+          <span class="ra-title"><span class="etitle">{{ job.title | escape }}</span><span class="exp" aria-hidden="true"></span></span>
+          <span class="credit">{{ job.credit | escape }}</span>
+          <span class="dates">{{ job.date | escape }}</span>
+        </summary>
+        <div class="ra-main">
+          <p class="place">{{ job.place | escape }}</p>
+          <p class="desc">{{ job.summary | escape | replace: "The Journal of Law and Economics", "<em>The Journal of Law and Economics</em>" }}</p>
+          {% if job.points %}
+            <ul>{% for point in job.points %}<li>{{ point | escape }}</li>{% endfor %}</ul>
+          {% endif %}
+          {% if job.links %}
+            <div class="links">
+              {% for sample in job.links %}<a href="#{{ sample }}">{{ sample | replace: "case-filtering", "Case screening" | replace: "case-cleaning", "County data cleaning" }} ↓</a>{% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      </details>
+    </article>
+  {% endfor %}
+</section>
+<section id="work-in-progress">
+  <div class="sectionTitle"><h2>Work in Progress</h2></div>
+  {% for item in page.projects %}
+    <article class="entry" id="{{ item.id }}">
+      <h3>{{ item.title | escape }}</h3>
+      <p class="desc">{{ item.summary | escape }}</p>
+      <div class="links"><a href="mailto:{{ site.email }}?subject=Research%20proposal%20request">Research proposal available upon request</a></div>
+    </article>
+  {% endfor %}
+</section>
+{% include works.html id="selected-course-papers" heading="Selected Course Papers" items=page.papers %}
+{% include works.html id="replication-data" heading="Replication & Data Analysis" items=page.replication %}
+{% include works.html id="paper-discussions" heading="Paper Discussions" items=page.discussions %}
+{{ content }}

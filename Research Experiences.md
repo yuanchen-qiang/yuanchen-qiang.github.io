@@ -1,207 +1,162 @@
 ---
-layout: default
+layout: research
 title: Research
 permalink: /research/
-materials:
-  - file: bsa-2026.pdf
-    group: paper
-    label: British Sociological Association Annual Conference, 2026
-  - file: ialis-2025.pdf
-    group: paper
-    label: IALIS Conference, 2025
-  - file: vietnam.pdf
-    group: paper
-    label: Vietnam, 2026
-  - file: chen-2023-replication.pdf
-    group: analysis
-    label: Independent replication of Chen et al. (2023)
-  - file: case-filtering.ipynb
-    group: analysis
-    label: Screening Chinese court records in Python
-  - file: excel-analysis.xlsx
-    group: analysis
-    label: Data analysis in Excel
-  - file: discussion-01.pdf
-    group: discussion
-    label: GSA Reading Group · Session 1
-  - file: discussion-02.pdf
-    group: discussion
-    label: GSA Reading Group · Session 2
-  - file: discussion-03.pdf
-    group: discussion
-    label: CUHK-Shenzhen Law Society · Presentation 1
-  - file: discussion-04.pdf
-    group: discussion
-    label: CUHK-Shenzhen Law Society · Presentation 2
-  - file: discussion-05.pdf
-    group: discussion
-    label: CUHK-Shenzhen Law Society · Presentation 3
-  - file: discussion-06.pdf
-    group: discussion
-    label: James D. Fearon (1995), Rationalist Explanations for War
-    source: https://doi.org/10.1017/S0020818300033324
-  - file: discussion-07.pdf
-    group: discussion
-    label: The Belt and Road Initiative
-  - file: discussion-08.pdf
-    group: discussion
-    label: Deterrence and Punishment
-  - file: discussion-09.pdf
-    group: discussion
-    label: Getting Ahead in the CCP
+
+assistantships:
+  - id: "ra-baik"
+    title: "Judicial Disclosure in China"
+    credit: "Prof. Jongyoon Baik · Research Assistant"
+    place: "Department of Global Studies, The Chinese University of Hong Kong, Shenzhen"
+    date: "June – December 2025 and November 2026 – present"
+    summary: "I study why some judgments disappear from China Judgments Online after publication. I compare the texts of removed judgments with government documents and court publications to examine whether official narratives help explain patterns of removal."
+  - id: "ra-zhang"
+    title: "Court Jurisdiction and Environmental Litigation"
+    credit: "Prof. Peng Zhang · Research Assistant"
+    place: "Department of Economics, The Chinese University of Hong Kong, Shenzhen"
+    date: "July – October 2026"
+    summary: "I worked on a project examining which courts hear administrative and environmental cases that cross jurisdictional boundaries in China."
+    points: ["I wrote Python code to identify relevant cases among more than five million records.","Using court documents and legal reporting, I contributed over 1,000 observations across 11 provincial-level regions to a county-level dataset identifying which courts heard environmental cases at first instance.","I reviewed research on jurisdictional reforms, audited the data in Stata, and wrote code for staggered and stacked difference-in-differences analyses."]
+    links: ["case-filtering","case-cleaning"]
+  - id: "ra-liu"
+    title: "Artificial Intelligence and Judicial Decision-Making"
+    credit: "Prof. John Zhuang Liu · Research Assistant"
+    place: "Faculty of Law, The University of Hong Kong"
+    date: "May – July 2026"
+    summary: "I reviewed a book manuscript on the use of AI to predict case outcomes and help judges draft decisions. I checked whether the cited studies supported the manuscript’s claims and identified additional sources."
+  - id: "ra-song"
+    title: "Social Organizations in China"
+    credit: "Prof. Darcy Yangbo Song · Research Assistant"
+    place: "Department of Economics, The Chinese University of Hong Kong, Shenzhen"
+    date: "February – April 2026"
+    summary: "I extracted and checked variables on Chinese social organizations to help build a panel dataset covering 2019–2023."
+  - id: "ra-luo"
+    title: "Computational Social Science and Empirical Legal Studies"
+    credit: "Prof. Ye Luo · Research Assistant"
+    place: "HKU Business School, The University of Hong Kong"
+    date: "November 2025 – March 2026"
+    summary: "I classified the empirical methods used in articles in *The Journal of Law and Economics* and reproduced selected results in Stata. The methods included ordinary and two-stage least squares, difference-in-differences, and regression discontinuity. I also drafted prompts for an AI research agent."
+  - id: "ra-stern"
+    title: "The Political Economy of Judicial Transparency in China"
+    credit: "Prof. Rachel Stern · Undergraduate Research Assistant"
+    place: "School of Law, University of California, Berkeley"
+    date: "February – May 2025"
+    summary: "I traced the history of China Judgments Online through statutes, regulations, government documents, and news reports. I examined the political and economic factors behind the platform’s development and the consequences of making court decisions public."
+
+projects:
+  - id: "taiwan"
+    title: "Does Where We Stand Depend on Where We Sit? A Lab Experiment on National Identification and Political Attitudes of Taiwan Voters"
+    summary: "I am conducting a laboratory experiment to test whether national identification has a causal effect on political attitudes and voting behavior among voters in Taiwan."
+
+papers:
+  - id: "bsa-2026"
+    file: "bsa-2026.pdf"
+    title: "The Ambivalent Queer Politics under Interlocking Social Structures: A Typological Analysis of Violence on the Queer Community in China"
+    credit: "British Sociological Association Annual Conference · April 2026"
+    summary: "I use Johan Galtung’s framework to examine how queer people in China experience exclusion at work, rejection at home, and harassment online."
+    type: "Conference slides"
+    refs: [{"name":"Conference abstract","url":"https://www.britsoc.co.uk/media/27154/ac2026_day2_abstract_book_thurs_9_april.pdf#page=90"}]
+  - id: "ialis-2025"
+    file: "ialis-2025.pdf"
+    title: "A Theory-informed Case Analysis—Was R v R (1991) Really a Promotion of Gender Equality?"
+    credit: "International Association for Law and Interdisciplinary Studies · October 2025"
+    summary: "I examine how the House of Lords weighed legal certainty against gender equality when it rejected the marital rape exemption. I draw on Roscoe Pound’s theory of social engineering to assess that trade-off."
+    type: "Paper"
+    refs: [{"name":"Conference program","url":"https://www.lawandinterdisciplinarystudies.com/post/conferenceagenda20251002"}]
+  - id: "vietnam"
+    file: "vietnam.pdf"
+    title: "From “Comrades-plus-Brothers” to “Teach Vietnam a Lesson”—Interpreting the Dynamic Between Vietnam and China from a Perspective of Narratives of Legitimacy"
+    credit: "GEA2000 · Course paper · 2026"
+    summary: "How did China justify a war against a former ally? I trace how Chinese accounts of the 1979 Sino-Vietnamese War drew on sovereignty, economic development, and communist solidarity."
+    type: "Paper"
+
+replication:
+  - id: "chen-2023-replication"
+    file: "chen-2023-replication.do"
+    title: "Curriculum and National Identity: Evidence from the 1997 Curriculum Reform in Taiwan"
+    credit: "Chen et al. (2023) · Independent replication · Stata"
+    summary: "I combined waves of the Taiwan Social Change Survey and reconstructed the regression in Table 2, column 1, using the September 1984 birth cutoff for exposure to the new curriculum."
+    type: "Stata script"
+    refs: [{"name":"Original paper","url":"https://doi.org/10.1016/j.jdeveco.2023.103078"}]
+  - id: "case-filtering"
+    file: "case-filtering.ipynb"
+    title: "Identifying Environmental Litigation in Guizhou"
+    credit: "Research assistantship with Prof. Peng Zhang · Python"
+    summary: "I used court names, case types, and procedural information to screen judgments for first-instance environmental cases in Guizhou."
+    type: "Notebook"
+  - id: "case-cleaning"
+    file: "case-cleaning.ipynb"
+    title: "Mapping Environmental Jurisdiction across Counties"
+    credit: "Research assistantship with Prof. Peng Zhang · Python"
+    summary: "I standardized case categories and identified when courts began hearing environmental cases from other counties. The notebook also flags cases involving railway courts."
+    type: "Notebook"
+  - id: "excel-analysis"
+    file: "excel-analysis.xlsx"
+    title: "Lorenz Curves and Income Inequality"
+    credit: "Course exercise · Excel"
+    summary: "I used U.S. income tax statistics for 2022 to plot Lorenz curves, approximate Gini coefficients, and compare income shares across groups."
+    type: "Workbook"
+
+discussions:
+  - id: "discussion-01"
+    file: "discussion-01.pdf"
+    title: "Legislative Effectiveness, Progressive Ambition, and Electoral Success"
+    credit: "Thomsen, Treul, Volden & Wiseman (2026) · GSA Political Science Workshop"
+    summary: "I presented the authors’ finding that effective state legislators are more likely to run for Congress but do not have a clear advantage once they enter the race."
+    type: "Slides"
+    refs: [{"name":"Original paper","url":"https://doi.org/10.1017/S0003055426101683"}]
+  - id: "discussion-02"
+    file: "discussion-02.pdf"
+    title: "A Model of Social Identity with an Application to Political Economy: Nation, Class, and Redistribution"
+    credit: "Moses Shayo (2009) · GSA Political Science Workshop"
+    summary: "I presented Shayo’s model of how identification with a nation or a social class shapes support for redistribution."
+    type: "Slides"
+    refs: [{"name":"Original paper","url":"https://doi.org/10.1017/S0003055409090194"}]
+  - id: "discussion-03"
+    file: "discussion-03.pdf"
+    title: "Positivism and the Separation of Law and Morals"
+    credit: "H. L. A. Hart (1958) · CUHK-Shenzhen Law Society · JUR1001"
+    summary: "I presented Hart’s distinction between identifying a valid law and judging whether that law deserves obedience."
+    type: "Slides"
+    refs: [{"name":"Original paper","url":"https://doi.org/10.2307/1338225"}]
+  - id: "discussion-04"
+    file: "discussion-04.pdf"
+    title: "Legal Formalism vs. Legal Realism"
+    credit: "Richard A. Posner, Divergent Paths (2016), ch. 2 · JUR1001"
+    summary: "I discussed Posner’s account of judicial reasoning and asked how the order in which judges reach and justify decisions affects their written opinions."
+    type: "Slides"
+  - id: "discussion-05"
+    file: "discussion-05.pdf"
+    title: "Morality and Judicial Transparency"
+    credit: "Zhu Suli · CUHK-Shenzhen Law Society · JUR1001"
+    summary: "I presented two essays by Zhu Suli on the limits of moral judgment in a changing society and the costs of publishing every court decision online."
+    type: "Slides"
+  - id: "discussion-06"
+    file: "discussion-06.pdf"
+    title: "Rationalist Explanations for War"
+    credit: "James D. Fearon (1995) · GLB5020 · Group presentation"
+    summary: "We presented Fearon’s argument that states may fight when they have incentives to misrepresent their strength or cannot credibly commit to a settlement."
+    type: "Slides"
+    refs: [{"name":"Original paper","url":"https://doi.org/10.1017/S0020818300033324"}]
+  - id: "discussion-07"
+    file: "discussion-07.pdf"
+    title: "The Belt and Road Initiative and Economic Development"
+    credit: "Du, Loughlin & Grimsditch, and Yu et al. · GLB5010 · Group presentation"
+    summary: "We compared studies of how trade links, domestic institutions, and local political interests shape the economic effects of the Belt and Road Initiative."
+    type: "Slides"
+    refs: [{"name":"Du","url":"https://doi.org/10.1007/s11366-025-09912-x"},{"name":"Loughlin & Grimsditch","url":"https://doi.org/10.1080/01436597.2021.1950528"},{"name":"Yu et al.","url":"https://doi.org/10.1016/j.chieco.2020.101419"}]
+  - id: "discussion-08"
+    file: "discussion-08.pdf"
+    title: "Punishment and Deterrence: Evidence from Drunk Driving"
+    credit: "Benjamin Hansen (2015) · ECO3211 · Group presentation"
+    summary: "We presented Hansen’s use of blood alcohol thresholds to estimate whether harsher penalties reduce repeat drunk driving."
+    type: "Slides"
+    refs: [{"name":"Original paper","url":"https://doi.org/10.1257/aer.20130189"}]
+  - id: "discussion-09"
+    file: "discussion-09.pdf"
+    title: "Getting Ahead in the Communist Party: Explaining the Advancement of Central Committee Members in China"
+    credit: "Shih, Adolph & Liu (2012) · China Economy · Group presentation"
+    summary: "We presented the authors’ comparison of political connections and economic performance as explanations for advancement within the Central Committee."
+    type: "Slides"
+    refs: [{"name":"Original paper","url":"https://doi.org/10.1017/S0003055411000566"}]
 ---
-
-{% assign paths = site.static_files | map: "path" %}
-{% assign papers = "" %}
-{% assign analyses = "" %}
-{% assign discussions = "" %}
-{% assign notebook = "" %}
-{% for item in page.materials %}
-{% assign preferred = "/files/" | append: item.file %}
-{% assign fallback = "/" | append: item.file %}
-{% assign path = "" %}
-{% if paths contains preferred %}
-{% assign path = preferred %}
-{% elsif paths contains fallback %}
-{% assign path = fallback %}
-{% endif %}
-{% if path != "" %}
-{% assign url = path | relative_url %}
-{% assign label = item.label | escape %}
-{% if item.file == "case-filtering.ipynb" %}
-{% assign notebook = "https://github.com/yuanchen-qiang/yuanchen-qiang.github.io/blob/main" | append: path %}
-{% endif %}
-{% capture row %}
-<li class="research-material">
-<h3>{{ label }}</h3>
-{% if item.credit %}<p class="material-credit">{{ item.credit | escape }}</p>{% endif %}
-{% if item.summary %}<p class="material-summary">{{ item.summary | escape }}</p>{% endif %}
-<p class="material-links">{% if item.group == "paper" %}<a href="{{ url }}">Paper (PDF)</a>{% elsif item.group == "discussion" %}<a href="{{ url }}">Slides (PDF)</a>{% if item.source %} · <a href="{{ item.source | escape }}">Original paper</a>{% endif %}{% elsif item.file == "case-filtering.ipynb" %}<a href="{{ notebook }}">View notebook</a> · <a href="{{ url }}" download>Download notebook</a>{% elsif item.file == "excel-analysis.xlsx" %}<a href="{{ url }}" download>Workbook (XLSX)</a>{% else %}<a href="{{ url }}">Report (PDF)</a>{% endif %}</p>
-</li>
-{% endcapture %}
-{% if item.group == "paper" %}
-{% assign papers = papers | append: row %}
-{% elsif item.group == "analysis" %}
-{% assign analyses = analyses | append: row %}
-{% elsif item.group == "discussion" %}
-{% assign discussions = discussions | append: row %}
-{% endif %}
-{% endif %}
-{% endfor %}
-
-<style>
-section h1, section h2, section h3, .research-material h3 { font-style: italic; }
-nav[aria-label="Research sections"] { margin: 0 0 1.6rem; line-height: 1.75; }
-ul.research-materials { list-style: none; margin: 0 0 1.5rem; padding: 0; }
-.research-material + .research-material { margin-top: 1.35rem; }
-.research-material h3 { margin: 0 0 .25rem; line-height: 1.4; color: #303538; }
-.research-material p { margin: 0; }
-.research-material .material-credit { color: #686868; font-size: .83rem; margin-bottom: .4rem; }
-.research-material .material-summary { color: #444; margin-bottom: .45rem; }
-.research-material .material-links { font-size: .87rem; }
-</style>
-
-# Research
-
-<nav aria-label="Research sections">
-<a href="#research-assistantships">Research Assistantships</a> · <a href="#work-in-progress">Work in Progress</a>{% if papers != "" %} · <a href="#selected-course-papers">Selected Course Papers</a>{% endif %}{% if analyses != "" %} · <a href="#replication-data">Replication &amp; Data Analysis</a>{% endif %}{% if discussions != "" %} · <a href="#paper-discussions">Paper Discussions</a>{% endif %}
-</nav>
-
-<h2 id="research-assistantships">Research Assistantships</h2>
-
-### Judicial Disclosure in China
-
-**Prof. Jongyoon Baik** · Research Assistant<br>
-*Department of Global Studies, The Chinese University of Hong Kong, Shenzhen*<br>
-June – December 2025 and November 2026 – present
-
-I study why some judgments disappear from China Judgments Online after publication. I compare the texts of removed judgments with government documents and court publications to examine whether official narratives help explain patterns of removal.
-
-### Court Jurisdiction and Environmental Litigation
-
-**Prof. Peng Zhang** · Research Assistant<br>
-*Department of Economics, The Chinese University of Hong Kong, Shenzhen*<br>
-July – October 2026
-
-I worked on a project examining which courts hear administrative and environmental cases that cross jurisdictional boundaries in China.
-
-- I wrote Python code to identify relevant cases among more than five million records.
-- Using court documents and legal reporting, I contributed over 1,000 observations across 11 provincial-level regions to a county-level dataset identifying which courts heard environmental cases at first instance.
-- I reviewed research on jurisdictional reforms, audited the data in Stata, and wrote code for staggered and stacked difference-in-differences analyses.
-
-{% if notebook != "" %}
-[View the Python notebook]({{ notebook }})
-{% endif %}
-
-### Artificial Intelligence and Judicial Decision-Making
-
-**Prof. John Zhuang Liu** · Research Assistant<br>
-*Faculty of Law, The University of Hong Kong*<br>
-May – July 2026
-
-I reviewed a book manuscript on the use of AI to predict case outcomes and help judges draft decisions. I checked whether the cited studies supported the manuscript’s claims and identified additional sources.
-
-### Social Organizations in China
-
-**Prof. Darcy Yangbo Song** · Research Assistant<br>
-*Department of Economics, The Chinese University of Hong Kong, Shenzhen*<br>
-February – April 2026
-
-I extracted and checked variables on Chinese social organizations to help build a panel dataset covering 2019–2023.
-
-### Computational Social Science and Empirical Legal Studies
-
-**Prof. Ye Luo** · Research Assistant<br>
-*HKU Business School, The University of Hong Kong*<br>
-November 2025 – March 2026
-
-I classified the empirical methods used in articles in *The Journal of Law and Economics* and reproduced selected results in Stata. The methods included ordinary and two-stage least squares, difference-in-differences, and regression discontinuity. I also drafted prompts for an AI research agent.
-
-### The Political Economy of Judicial Transparency in China
-
-**Prof. Rachel Stern** · Undergraduate Research Assistant<br>
-*School of Law, University of California, Berkeley*<br>
-February – May 2025
-
-I traced the history of China Judgments Online through statutes, regulations, government documents, and news reports. I examined the political and economic factors behind the platform’s development and the consequences of making court decisions public.
-
----
-
-<h2 id="work-in-progress">Work in Progress</h2>
-
-### Does Where We Stand Depend on Where We Sit? A Lab Experiment on National Identification and Political Attitudes of Taiwan Voters
-
-I am conducting a laboratory experiment to test whether national identification has a causal effect on political attitudes and voting behavior among voters in Taiwan.
-
-[Research proposal available upon request](mailto:yuanchenqiang@link.cuhk.edu.cn?subject=Taiwan%20experiment%20proposal)
-
-{% if papers != "" %}
-
----
-
-<h2 id="selected-course-papers">Selected Course Papers</h2>
-
-<ul class="research-materials">{{ papers }}</ul>
-{% endif %}
-{% if analyses != "" %}
-
----
-
-<h2 id="replication-data">Replication &amp; Data Analysis</h2>
-
-<ul class="research-materials">{{ analyses }}</ul>
-{% endif %}
-{% if discussions != "" %}
-
----
-
-<h2 id="paper-discussions">Paper Discussions</h2>
-
-These slides are from group presentations in which my classmates and I discussed research by other scholars.
-
-<ul class="research-materials">{{ discussions }}</ul>
-{% endif %}
-
----
-
-[Back to Home]({{ "/" | relative_url }})
