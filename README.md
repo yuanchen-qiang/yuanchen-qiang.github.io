@@ -33,7 +33,7 @@ I have been actively involved in student leadership, voluntary activities, and s
 
 I have a wide range of interests outside academia. I particularly enjoy swimming and football. I played as a goalkeeper for the Diligentia College football team at CUHK-Shenzhen--we won a silver medal in the 2022–2023 academic year.
 
-I am also an avid gamer. I have spent over 200 hours exploring the world of *Baldur's Gate 3*. In *Brawl Stars*, I once ranked 86th in the United States with my favorite character, Penny.
+I am also an avid gamer. I have spent over 200 hours exploring the world of *Baldur's Gate 3*, as well as 200 hours exploring the land of Hyrule in *The Legend of Zelda*.  In *Brawl Stars*, I once ranked 86th in the United States with my favorite character, Penny.
 
 ## Contact
 
