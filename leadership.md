@@ -26,13 +26,15 @@ I organized a four-week reading group on traditional jurisprudential theories by
 
 #### Presentation topics and slides:
 Session 1: on Ronald Dworkin <br>
-- *On Legal Interpretation*; presented using the whiteboard, no slides. 
+- *On Legal Interpretation*; presented using the whiteboard, no slides. <br>
 Session 2: on H.L.A. Hart <br>
-- [*Positivism and the Separation of Law and Morals*](/research/#discussion-03)
+- [*Positivism and the Separation of Law and Morals*](/research/#discussion-03) <br>
 Session 3: on R.Posner <br>
-- [*Legal Formalism vs. Legal Realism*](/research/#discussion-04)
+- [*Legal Formalism vs. Legal Realism*](/research/#discussion-04) <br>
 Session 4: on Suli ZHU <br>
-- [*Morality and Judicial Transparency*](/research/#discussion-05)
+- [*Morality and Judicial Transparency*](/research/#discussion-05) <br>
+
+[Full Wechat offcial account review link](https://mp.weixin.qq.com/s/nQhTjtbbJAiSPuXg_MXpmQ)
 
 
 ## CUHK-Shenzhen Global Studies Association
